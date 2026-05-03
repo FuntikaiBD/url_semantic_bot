@@ -84,16 +84,16 @@ python bot.py
 
 Внутри должен быть CSV с колонками`url`,`type`
 
-## 11. Запуск обучения
+## 2. Запуск обучения
 
 ```bash
-python train.py --dataset archive.zip --output-dir models --per-class 5000 --epochs 4
+python train.py --dataset archive.zip --output-dir models --epochs 10 --batch-size 512
 ```
 
-- `--dataset archive.zip` — путь к архиву
+- `--dataset archive.zip` — путь к архиву с датасетом
 - `--output-dir models` — куда сохранить модель
-- `--per-class 5000` — по 5000 ссылок каждого класса
-- `--epochs 4` — 4 эпохи
+- `--epochs 10` — количество эпох обучения
+- `--batch-size 512` — размер батча
 
 После обучения появятся:
 - `models/url_semantic_cnn.pt`
@@ -132,7 +132,7 @@ python predict.py --url "google.com"
 
 ## Обучение
 ```bash
-python train.py --dataset archive.zip --output-dir models --per-class 5000 --epochs 4
+python train.py --dataset archive.zip --output-dir models --epochs 10 --batch-size 512
 ```
 
 ## Запуск бота
