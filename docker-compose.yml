@@ -1,0 +1,9 @@
+services:
+  url-semantic-bot:
+    build: .
+    container_name: url-semantic-bot
+    env_file:
+      - .env
+    volumes:
+      - ./models:/app/models
+    restart: unless-stopped
